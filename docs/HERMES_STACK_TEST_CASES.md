@@ -38,7 +38,7 @@ Hermes Switch (`:9120`) provides a web panel and CLI to start/stop stack service
 | **n8n API** | `http://127.0.0.1:5678/api/v1/*` | `X-N8N-API-KEY: <N8N_API_KEY>` | `~/.hermes/.env` |
 | **n8n webhooks** | `GET /webhook/stack-health`, `POST /webhook/hermes-llm-task` | None (production webhooks) | Deploy via scripts below |
 | **Hermes Switch** | `http://127.0.0.1:9120` | Localhost only | `Hermes_Switch/` (see branch note) |
-| **Neo4j Browser** | `http://127.0.0.1:7474` | `neo4j` / `neo4j_local_dev` | `neo4j/docker-compose.yml` |
+| **Neo4j Browser** | `http://127.0.0.1:7474` | `neo4j` / `<NEO4J_PASSWORD>` | `neo4j/docker-compose.yml` |
 | **Neo4j Bolt** | `bolt://127.0.0.1:7687` | Same credentials | Same |
 | **GraphRAG UI** | Streamlit (default `:8501` when running) | Localhost | `knowledge/app.py` on branch `pr/graphrag-knowledge` |
 
@@ -97,7 +97,7 @@ Full GraphRAG test procedures: `knowledge/TESTING_AND_TUNING.md` (on branch `pr/
 Run from workspace root. Uses `$LITELLM_KEY` from env or defaults to config value `admin` for local dev.
 
 ```bash
-export LITELLM_KEY="${LITELLM_MASTER_KEY:-admin}"
+export LITELLM_KEY="${LITELLM_MASTER_KEY}"
 echo "=== Hermes Stack Smoke ==="
 curl -sf http://127.0.0.1:11434/api/tags >/dev/null && echo "OK Ollama" || echo "FAIL Ollama"
 nc -z 127.0.0.1 5432 && echo "OK Postgres port" || echo "FAIL Postgres"
@@ -180,7 +180,7 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
 - **Preconditions:** TC-004 pass; `LITELLM_MASTER_KEY` set (or use local default)
 - **Procedure:**
   1. ```bash
-     curl -sS -H "Authorization: Bearer ${LITELLM_MASTER_KEY:-admin}" \
+     curl -sS -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" \
        http://127.0.0.1:4000/v1/models
      ```
 - **Expected result:** HTTP 200; `data[]` includes `qwen3-vl`, `deepseek-ocr`, `hermes3`, `llama3`
@@ -197,7 +197,7 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
 - **Procedure:**
   1. ```bash
      curl -sS --max-time 90 -X POST http://127.0.0.1:4000/v1/chat/completions \
-       -H "Authorization: Bearer ${LITELLM_MASTER_KEY:-admin}" \
+       -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" \
        -H 'Content-Type: application/json' \
        -d '{"model":"llama3","messages":[{"role":"user","content":"Reply with exactly: OK"}],"max_tokens":32}'
      ```
@@ -227,7 +227,7 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
 - **Procedure:**
   1. ```bash
      curl -sS --max-time 120 -X POST http://127.0.0.1:4000/v1/chat/completions \
-       -H "Authorization: Bearer ${LITELLM_MASTER_KEY:-admin}" \
+       -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" \
        -H 'Content-Type: application/json' \
        -d '{"model":"deepseek-ocr","messages":[{"role":"user","content":"Extract text from: HELLO OCR TEST"}],"max_tokens":64}'
      ```
@@ -245,7 +245,7 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
 - **Procedure:**
   1. ```bash
      curl -sS --max-time 120 -X POST http://127.0.0.1:4000/v1/chat/completions \
-       -H "Authorization: Bearer ${LITELLM_MASTER_KEY:-admin}" \
+       -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" \
        -H 'Content-Type: application/json' \
        -d '{"model":"qwen3-vl","messages":[{"role":"user","content":"Reply OK only"}],"max_tokens":500}'
      ```
@@ -372,10 +372,10 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
 - **Procedure:**
   1. `docker ps --filter name=neo4j --format '{{.Status}}'`
   2. `curl -sS -o /dev/null -w 'HTTP:%{http_code}\n' http://127.0.0.1:7474`
-  3. `docker exec neo4j cypher-shell -u neo4j -p neo4j_local_dev 'RETURN 1 AS n;'`
+  3. `docker exec neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" 'RETURN 1 AS n;'`
 - **Expected result:** Container **healthy**; Browser HTTP 200; Cypher returns `n = 1`
 - **Validation:** Health check green; cypher-shell exit 0
-- **Failure triage:** Auth failure → use password from `neo4j/docker-compose.yml` (`neo4j_local_dev`); slow start → wait 30 s after `up -d`
+- **Failure triage:** Auth failure → use password from `neo4j/docker-compose.yml` (`<NEO4J_PASSWORD>`); slow start → wait 30 s after `up -d`
 - **Last run (2026-07-19):** **PASS** — v5.26.28, ~15 ms browser
 
 ---
@@ -499,7 +499,7 @@ echo "=== Done — see docs/E2E_TEST_RESULTS.md for last full run ==="
      # 1×1 red PNG (minimal vision smoke)
      PNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
      curl -sS --max-time 120 -X POST http://127.0.0.1:4000/v1/chat/completions \
-       -H "Authorization: Bearer ${LITELLM_MASTER_KEY:-admin}" \
+       -H "Authorization: Bearer ${LITELLM_MASTER_KEY}" \
        -H 'Content-Type: application/json' \
        -d "{\"model\":\"qwen3-vl\",\"messages\":[{\"role\":\"user\",\"content\":[
          {\"type\":\"text\",\"text\":\"What color is this image? One word.\"},

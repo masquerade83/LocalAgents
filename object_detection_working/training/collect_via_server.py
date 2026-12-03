@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 
 # Configuration
-RTSP_URL = 'rtsp://kush.sood:admin@123@192.168.29.221/stream1'
+RTSP_URL = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 OUTPUT_DIR = 'dataset/images'
 FRAME_INTERVAL = 2  # Capture frame every N seconds
 MAX_FRAMES = 100  # Start with 100 for testing

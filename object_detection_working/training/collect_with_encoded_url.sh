@@ -2,7 +2,7 @@
 # Frame collection with URL-encoded password
 # This handles the @ symbol in the password correctly
 
-RTSP_URL="rtsp://kush.sood:admin%40123@192.168.29.221/stream1"
+RTSP_URL="${RTSP_URL:-rtsp://USER:PASSWORD@192.168.29.221/stream1}"
 OUTPUT_DIR="dataset/images"
 FRAME_INTERVAL=2
 MAX_FRAMES=100

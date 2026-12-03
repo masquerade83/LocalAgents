@@ -18,7 +18,7 @@ Open **Neo4j Browser**: http://localhost:7474
 | Browser | http://localhost:7474 |
 | Bolt | `bolt://localhost:7687` |
 | Username | `neo4j` |
-| Password | `neo4j_local_dev` |
+| Password | `<NEO4J_PASSWORD>` |
 | Image | `neo4j:5-community` |
 | Container | `neo4j` |
 
@@ -32,7 +32,7 @@ docker ps --filter name=neo4j
 curl -s -o /dev/null -w "HTTP %{http_code}\n" http://localhost:7474
 
 # Cypher test
-docker exec neo4j cypher-shell -u neo4j -p neo4j_local_dev \
+docker exec neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" \
   "RETURN 'Neo4j is live' AS message, datetime() AS time;"
 ```
 
@@ -49,7 +49,7 @@ docker compose up -d
 docker logs neo4j --tail 50
 
 # Interactive shell
-docker exec -it neo4j cypher-shell -u neo4j -p neo4j_local_dev
+docker exec -it neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD"
 ```
 
 ## Persistence

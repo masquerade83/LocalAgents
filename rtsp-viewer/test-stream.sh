@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test RTSP Stream Connection
 
-RTSP_URL="rtsp://kush.sood:admin@123@192.168.29.221/stream1"
+RTSP_URL="${RTSP_URL:-rtsp://USER:PASSWORD@192.168.29.221/stream1}"
 IP="192.168.29.221"
 
 echo "RTSP Stream Connection Test"
@@ -48,5 +48,5 @@ else
     echo "   - URL format issue (password contains @ symbol)"
     echo ""
     echo "   Try URL-encoded version:"
-    echo "   rtsp://kush.sood:admin%40123@192.168.29.221/stream1"
+    echo "   rtsp://USER:PASSWORD@192.168.29.221/stream1"
 fi

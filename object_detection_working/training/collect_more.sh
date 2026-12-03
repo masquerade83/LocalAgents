@@ -3,7 +3,7 @@
 # New frames are merged into dataset/images with continued numbering.
 # Run this script in your Terminal (ffmpeg needs network permission).
 
-RTSP_URL="rtsp://kush.sood:admin%40123@192.168.29.221/stream1"
+RTSP_URL="${RTSP_URL:-rtsp://USER:PASSWORD@192.168.29.221/stream1}"
 OUTPUT_DIR="dataset/images"
 APPEND_DIR="dataset/images_append"
 FRAME_INTERVAL=2

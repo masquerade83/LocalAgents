@@ -7,7 +7,7 @@ Run this to get the command, then copy-paste it into your terminal
 import os
 
 # Configuration
-RTSP_URL = 'rtsp://kush.sood:admin@123@192.168.29.221/stream1'
+RTSP_URL = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 OUTPUT_DIR = 'dataset/images'
 FRAME_INTERVAL = 2
 MAX_FRAMES = 100  # Start with 100 for testing

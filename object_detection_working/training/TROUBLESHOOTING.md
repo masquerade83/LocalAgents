@@ -31,7 +31,7 @@ macOS may be blocking network access. Try:
 
 3. **Try running with sudo (if needed):**
    ```bash
-   sudo ffmpeg -rtsp_transport tcp -i "rtsp://kush.sood:admin%40123@192.168.29.221/stream1" ...
+   sudo ffmpeg -rtsp_transport tcp -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" ...
    ```
    (Note: This might not work if it's a network permission issue)
 
@@ -58,7 +58,7 @@ ping -c 3 192.168.29.221
 nc -zv 192.168.29.221 554
 
 # Test with VLC (if installed)
-vlc rtsp://kush.sood:admin%40123@192.168.29.221/stream1
+vlc rtsp://USER:PASSWORD@192.168.29.221/stream1
 ```
 
 ## Solution 4: Use Python requests (Alternative)
@@ -81,7 +81,7 @@ Try this minimal test in your terminal:
 ```bash
 cd /Users/shailja/clawd/object_detection_working/training
 mkdir -p dataset/images
-ffprobe -rtsp_transport tcp -i "rtsp://kush.sood:admin%40123@192.168.29.221/stream1" -v error
+ffprobe -rtsp_transport tcp -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" -v error
 ```
 
 If this works, then try the full collection command.

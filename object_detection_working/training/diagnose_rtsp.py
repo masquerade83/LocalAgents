@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Diagnostic script for RTSP connection issues
 Tests different URL formats and connection methods
@@ -9,7 +10,7 @@ import urllib.parse
 import sys
 
 # Original URL
-RTSP_URL = 'rtsp://kush.sood:admin@123@192.168.29.221/stream1'
+RTSP_URL = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 
 print("=" * 70)
 print("RTSP Connection Diagnostic Tool")
@@ -23,14 +24,14 @@ print()
 
 # The issue: password contains @ symbol
 # RTSP format: rtsp://username:password@host:port/path
-# With password "admin@123", it becomes ambiguous
+# With password "p@ss123", it becomes ambiguous
 
 # Try different URL formats
 url_variants = []
 
 # Option 1: URL encode the password
-username = "kush.sood"
-password = "admin@123"
+username = os.environ.get("RTSP_USER", "USER")
+password = os.environ.get("RTSP_PASS", "PASSWORD")
 host = "192.168.29.221"
 path = "/stream1"
 
@@ -150,6 +151,6 @@ print()
 print("Troubleshooting steps:")
 print("  1. Test network: ping 192.168.29.221")
 print("  2. Test RTSP port: nc -zv 192.168.29.221 554")
-print("  3. Try VLC: vlc rtsp://kush.sood:admin@123@192.168.29.221/stream1")
+print("  3. Try VLC: vlc rtsp://USER:PASSWORD@192.168.29.221/stream1")
 print("  4. Check if stream works in browser viewer")
 print()

@@ -25,9 +25,8 @@ Things like:
 ## Cameras
 
 ### RTSP Streams
-- **Camera 1** (192.168.29.221): `rtsp://kush.sood:admin@123@192.168.29.221/stream1`
-  - Username: `kush.sood`
-  - Password: `admin@123`
+- **Camera 1** (192.168.29.221): `rtsp://USER:PASSWORD@192.168.29.221/stream1`
+  - Username / password: kept in your local, git-ignored `.env` (`RTSP_USER`, `RTSP_PASS`, or a full `RTSP_URL`)
   - IP: `192.168.29.221`
   - Stream: `stream1`
   - **Status**: ✅ Working - Stream is accessible and functional
