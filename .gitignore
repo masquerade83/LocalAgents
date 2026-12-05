@@ -61,3 +61,6 @@ object_detection_working/analytics/analytics.db
 llm-finetune/output/
 llm-finetune/.venv/
 *.gguf
+
+# MySkoda raw captures (may contain account/vehicle data)
+myskoda-export/captures/
