@@ -18,7 +18,7 @@ from rules import pick_model, should_strip_tools
 HOST = os.environ.get("HERMES_ROUTER_HOST", "0.0.0.0")
 PORT = int(os.environ.get("HERMES_ROUTER_PORT", "3999"))
 UPSTREAM = os.environ.get("LITELLM_UPSTREAM", "http://127.0.0.1:4000").rstrip("/")
-MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "admin")
+MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "")
 
 logging.basicConfig(
     level=logging.INFO,

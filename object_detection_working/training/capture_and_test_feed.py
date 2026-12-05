@@ -35,7 +35,7 @@ MAX_ANNOTATED = 5            # Save this many annotated samples
 def get_rtsp_url():
     if len(sys.argv) > 1:
         return sys.argv[1].strip()
-    return os.environ.get("RTSP_URL", "rtsp://kush.sood:admin%40123@192.168.29.221/stream1")
+    return os.environ.get("RTSP_URL", "rtsp://USER:PASSWORD@192.168.29.221/stream1")
 
 
 def capture_feed(rtsp_url: str) -> bool:

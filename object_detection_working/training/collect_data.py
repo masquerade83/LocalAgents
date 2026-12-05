@@ -14,8 +14,8 @@ from datetime import datetime
 
 # Configuration
 # NOTE: Password contains @ symbol, so we need to URL-encode it
-# admin@123 -> admin%40123
-RTSP_URL = 'rtsp://kush.sood:admin%40123@192.168.29.221/stream1'
+# p@ss123 -> p%40ss123
+RTSP_URL = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 OUTPUT_DIR = 'dataset/images'
 FRAME_INTERVAL = 2  # Capture frame every N seconds
 MAX_FRAMES = 1000  # Maximum frames to collect

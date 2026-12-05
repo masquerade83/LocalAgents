@@ -71,7 +71,7 @@ hermes gateway restart
 
 # Test text route
 curl -s http://127.0.0.1:3999/v1/chat/completions \
-  -H "Authorization: Bearer admin" \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"hermes3","messages":[{"role":"user","content":"Say OK"}],"max_tokens":16}'
 

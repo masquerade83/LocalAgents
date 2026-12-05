@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Test if the Flask server can actually connect to RTSP
 This helps diagnose if the server has the same permission issues
@@ -9,7 +10,7 @@ import urllib.parse
 import sys
 
 SERVER_URL = 'http://localhost:5001'
-RTSP_URL = 'rtsp://kush.sood:admin@123@192.168.29.221/stream1'
+RTSP_URL = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 
 print("=" * 70)
 print("Flask Server RTSP Connection Test")

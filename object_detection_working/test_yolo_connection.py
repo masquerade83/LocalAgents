@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Test script to verify RTSP stream and YOLO setup
 """
@@ -6,7 +7,7 @@ Test script to verify RTSP stream and YOLO setup
 import subprocess
 import sys
 
-rtsp_url = 'rtsp://kush.sood:admin@123@192.168.29.221/stream1'
+rtsp_url = os.environ.get('RTSP_URL', 'rtsp://USER:PASSWORD@192.168.29.221/stream1')
 
 print("Testing RTSP Stream with YOLO")
 print("=" * 60)

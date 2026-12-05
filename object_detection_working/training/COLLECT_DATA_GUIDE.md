@@ -32,9 +32,9 @@ This uses the same connection method that works in your browser!
 
 ### Option C: Use URL-Encoded Password
 
-The password `admin@123` needs URL encoding. Use:
+The password `p@ss123` needs URL encoding. Use:
 ```bash
-rtsp://kush.sood:admin%40123@192.168.29.221/stream1
+rtsp://USER:PASSWORD@192.168.29.221/stream1
 ```
 (`@` becomes `%40`)
 
@@ -81,7 +81,7 @@ mkdir -p dataset/images
 
 ffmpeg \
     -rtsp_transport tcp \
-    -i "rtsp://kush.sood:admin@123@192.168.29.221/stream1" \
+    -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" \
     -vf "fps=1/2" \
     -frames:v 100 \
     -f image2 \
@@ -98,21 +98,21 @@ ffmpeg \
 
 ### Collect 50 frames (1 every 5 seconds)
 ```bash
-ffmpeg -rtsp_transport tcp -i "rtsp://kush.sood:admin@123@192.168.29.221/stream1" \
+ffmpeg -rtsp_transport tcp -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" \
     -vf "fps=1/5" -frames:v 50 -f image2 -q:v 2 \
     dataset/images/frame_%06d.jpg
 ```
 
 ### Collect 200 frames (1 every 3 seconds)
 ```bash
-ffmpeg -rtsp_transport tcp -i "rtsp://kush.sood:admin@123@192.168.29.221/stream1" \
+ffmpeg -rtsp_transport tcp -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" \
     -vf "fps=1/3" -frames:v 200 -f image2 -q:v 2 \
     dataset/images/frame_%06d.jpg
 ```
 
 ### Collect frames for 5 minutes (1 per second)
 ```bash
-ffmpeg -rtsp_transport tcp -i "rtsp://kush.sood:admin@123@192.168.29.221/stream1" \
+ffmpeg -rtsp_transport tcp -i "rtsp://USER:PASSWORD@192.168.29.221/stream1" \
     -vf "fps=1" -t 300 -f image2 -q:v 2 \
     dataset/images/frame_%06d.jpg
 ```

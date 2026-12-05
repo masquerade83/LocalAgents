@@ -7,7 +7,7 @@ CONFIG="${LITELLM_CONFIG:-$DIR/litellm_config.yaml}"
 PORT="${LITELLM_PORT:-4000}"
 LOG="${LITELLM_LOG:-$HOME/.hermes/logs/litellm.log}"
 PIDFILE="${LITELLM_PIDFILE:-$HOME/.hermes/litellm.pid}"
-DATABASE_URL="${DATABASE_URL:-postgresql://litellm:litellm@127.0.0.1:5432/litellm}"
+DATABASE_URL="${DATABASE_URL:-postgresql://litellm:${POSTGRES_PASSWORD}@127.0.0.1:5432/litellm}"
 
 mkdir -p "$(dirname "$LOG")" "$(dirname "$PIDFILE")"
 
@@ -59,7 +59,7 @@ fi
 
 export DATABASE_URL
 export UI_USERNAME="${UI_USERNAME:-admin}"
-export UI_PASSWORD="${UI_PASSWORD:-admin}"
+export UI_PASSWORD="${UI_PASSWORD:?set UI_PASSWORD in .env}"
 
 # Vision via Ollama requires Pillow in the LiteLLM venv.
 if command -v uv >/dev/null 2>&1; then

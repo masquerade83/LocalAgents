@@ -40,7 +40,7 @@ flowchart TB
 
   subgraph data["Data stores"]
     PG["Postgres<br/>127.0.0.1:5432<br/>litellm/litellm<br/>container: litellm-postgres-1"]
-    NEO["Neo4j Browser<br/>http://127.0.0.1:7474<br/>Bolt: bolt://127.0.0.1:7687<br/>neo4j/neo4j_local_dev"]
+    NEO["Neo4j Browser<br/>http://127.0.0.1:7474<br/>Bolt: bolt://127.0.0.1:7687<br/>neo4j/<NEO4J_PASSWORD>"]
     GR["GraphRAG UI — SKIP<br/>http://127.0.0.1:8501<br/>not deployed"]
   end
 

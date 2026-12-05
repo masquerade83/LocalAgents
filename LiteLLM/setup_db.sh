@@ -4,7 +4,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$HOME/.local/share/uv/tools/litellm/bin:$PATH"
-export DATABASE_URL="${DATABASE_URL:-postgresql://litellm:litellm@127.0.0.1:5432/litellm}"
+export DATABASE_URL="${DATABASE_URL:-postgresql://litellm:${POSTGRES_PASSWORD}@127.0.0.1:5432/litellm}"
 SCHEMA="$HOME/.local/share/uv/tools/litellm/lib/python3.13/site-packages/litellm/proxy/schema.prisma"
 
 echo "Ensuring Postgres is up..."

@@ -28,7 +28,7 @@ All files in this directory are confirmed working and tested.
    ```
 
 4. **Connect to stream:**
-   - Enter RTSP URL: `rtsp://kush.sood:admin@123@192.168.29.221/stream1`
+   - Enter RTSP URL: `rtsp://USER:PASSWORD@192.168.29.221/stream1`
    - Enable YOLO Detection (checkbox)
    - Adjust confidence if needed
    - Click Connect
@@ -55,7 +55,7 @@ All files in this directory are confirmed working and tested.
 
 ## Tested Configuration
 
-- **RTSP Stream**: `rtsp://kush.sood:admin@123@192.168.29.221/stream1`
+- **RTSP Stream**: `rtsp://USER:PASSWORD@192.168.29.221/stream1`
 - **YOLO Model**: YOLOv8n (nano)
 - **Frame Rate**: 10 FPS
 - **Resolution**: Max 1280px width (auto-scaled)

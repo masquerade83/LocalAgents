@@ -86,7 +86,7 @@ python3 server_yolo.py
 ```
 
 - Open: **http://localhost:5001**
-- Add your RTSP URL (e.g. `rtsp://kush.sood:admin@123@192.168.29.221/stream1`), enable YOLO, start stream.
+- Add your RTSP URL (e.g. `rtsp://USER:PASSWORD@192.168.29.221/stream1`), enable YOLO, start stream.
 - Stream works; if detections are missing or weak, likely causes: confidence threshold, class/label mismatch, or need for more/better training data (see “Detection not showing objects” notes in the repo).
 
 ---

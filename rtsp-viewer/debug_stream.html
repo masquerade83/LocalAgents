@@ -34,7 +34,7 @@
     <script>
         // Get URL from query parameter or use default
         const params = new URLSearchParams(window.location.search);
-        const streamUrl = params.get('url') || '/api/stream/mjpeg?url=rtsp://kush.sood:admin@123@192.168.29.221/stream1&yolo=true&confidence=0.25';
+        const streamUrl = params.get('url') || '/api/stream/mjpeg?url=rtsp://USER:PASSWORD@192.168.29.221/stream1&yolo=true&confidence=0.25';
         
         document.getElementById('url').textContent = streamUrl;
         const img = document.getElementById('stream');

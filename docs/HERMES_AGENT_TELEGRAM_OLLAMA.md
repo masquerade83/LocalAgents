@@ -89,7 +89,7 @@ model_list:
       model: ollama/llama3
       api_base: http://127.0.0.1:11434
 general_settings:
-  master_key: admin
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 `~/.hermes/config.yaml` (model section):
@@ -125,7 +125,7 @@ Backup (pre-LiteLLM direct Ollama): `~/.hermes/config.workingwithoutLiteLLM.yaml
 # LiteLLM
 ~/Documents/Kush/P_Project/Hermes_Working_Directory/run_litellm.sh
 curl -s http://127.0.0.1:4000/health/liveliness
-curl -s http://127.0.0.1:4000/v1/models -H "Authorization: Bearer admin"
+curl -s http://127.0.0.1:4000/v1/models -H "Authorization: Bearer $LITELLM_MASTER_KEY"
 
 # Gateway
 hermes gateway run
